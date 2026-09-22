@@ -1,0 +1,183 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+
+% Biên dịch bằng XeLaTeX.
+\usepackage{fontspec}
+\setmainfont{Tinos}
+\usepackage[a4paper,top=1.85cm,bottom=1.0cm,left=1.2cm,right=1.2cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.08}
+\setlist[itemize]{leftmargin=1.7em,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+
+\newcommand{\formwidth}{17.60cm}
+\newcommand{\field}[1]{\textbf{#1}}
+\newcommand{\heading}[1]{\textbf{#1}\par\vspace{5pt}}
+
+\begin{document}
+
+% ============================= TRANG 1 =============================
+\begin{minipage}[t]{0.50\textwidth}
+    \centering
+    ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\[4pt]
+    TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\\[5pt]
+    \textbf{KHOA MẠNG MÁY TÍNH VÀ TRUYỀN THÔNG}\\[-2pt]
+    \rule{0.90\linewidth}{0.45pt}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \makebox[\linewidth][c]{\textbf{CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}}\\[2pt]
+    \textbf{Độc lập -- Tự do -- Hạnh phúc}\\[-2pt]
+    \rule{0.70\linewidth}{0.45pt}
+\end{minipage}
+
+\vspace{0.42cm}
+\begin{center}
+    {\fontsize{14}{17}\selectfont\bfseries ĐỀ CƯƠNG CHI TIẾT ĐỒ ÁN MÔN HỌC}\\[16pt]
+    {\fontsize{14}{17}\selectfont\bfseries HỌC KỲ 1 -- NĂM HỌC 2026--2027}
+\end{center}
+\vspace{-0.35cm}
+
+\begin{center}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\formwidth}|}
+\hline
+\rule{0pt}{22pt}\field{TÊN ĐỀ TÀI TIẾNG VIỆT:} XÂY DỰNG HỆ THỐNG IOT ĐIỀU KHIỂN THIẾT BỊ PHÒNG THÔNG MINH VÀ TƯƠNG TÁC BẰNG GIỌNG NÓI ĐA NGÔN NGỮ SỬ DỤNG RASPBERRY PI VÀ EDGE AI.\rule[-22pt]{0pt}{25pt}\\
+\hline
+\rule{0pt}{20pt}\field{TÊN ĐỀ TÀI TIẾNG ANH:} DEVELOPMENT OF AN IOT-BASED SMART ROOM DEVICE CONTROL SYSTEM WITH MULTILINGUAL VOICE INTERACTION USING RASPBERRY PI AND EDGE AI.\rule[-16pt]{0pt}{19pt}\\
+\hline
+\rule{0pt}{22pt}\field{Cán bộ hướng dẫn:} TS. Huỳnh Văn Đặng\rule[-12pt]{0pt}{15pt}\\
+\hline
+\rule{0pt}{22pt}\field{Thời gian thực hiện:} Từ ngày \dotfill\ đến ngày \dotfill\rule[-12pt]{0pt}{15pt}\\
+\hline
+\rule{0pt}{18pt}\field{Sinh viên thực hiện:}\\[7pt]
+Nguyễn Tiến Phát -- 23521147\rule[-7pt]{0pt}{11pt}\\
+\hline
+\parbox[t][12.20cm][t]{\linewidth}{%
+    \vspace{3pt}
+    \field{Tổng quan đề tài:}\par\vspace{10pt}
+
+    Internet of Things (IoT) kết nối cảm biến, thiết bị chấp hành và phần mềm để thu nhận dữ liệu môi trường, hỗ trợ ra quyết định và tự động hóa. Trong mô hình phòng thông minh quy mô nhỏ, giọng nói là phương thức tương tác trực quan, tuy nhiên việc xử lý hoàn toàn ở đám mây có thể tạo độ trễ và phụ thuộc vào kết nối mạng. Edge AI đưa một phần suy luận đến gần thiết bị, phù hợp với các tác vụ cần phản hồi nhanh và vẫn duy trì được khả năng hoạt động cơ bản khi mạng không ổn định.
+
+    \vspace{9pt}
+    Đề tài hướng đến xây dựng prototype hệ thống IoT phòng thông minh sử dụng Raspberry Pi 4B làm Edge IoT Gateway. Hệ thống nhận lệnh giọng nói tiếng Việt, tiếng Anh và tiếng Nhật; chuyển lời nói thành văn bản; nhận diện ý định; sau đó điều khiển quạt DC mini hoặc LED mô phỏng đèn. Người dùng cũng có thể truy vấn nhiệt độ, độ ẩm, mức ánh sáng và trạng thái thiết bị. Dữ liệu môi trường được thu từ cảm biến, đồng thời hệ thống có thể thực hiện một số luật tự động hóa đơn giản theo ngưỡng.
+
+    \vspace{9pt}
+    Về xử lý AI, đề tài dự kiến dùng CNN gọn nhẹ để nhận diện ngôn ngữ, Whisper/Faster-Whisper pretrained cho Speech-to-Text và bộ phân tích intent theo luật hoặc dịch vụ AI hỗ trợ. Hai hướng inference được khảo sát là chạy trực tiếp trên Raspberry Pi và gọi dịch vụ phía Server qua Wi-Fi. Backend API, MQTT/HTTP, Firebase và ứng dụng Flutter ở mức tối giản sẽ hỗ trợ kết nối, lưu telemetry và giám sát trạng thái.
+
+    \vspace{9pt}
+    Kết quả mong đợi là một luồng end-to-end có thể trình diễn: người dùng ra lệnh giọng nói, hệ thống xử lý và điều khiển thiết bị vật lý hoặc trả về thông tin cảm biến. Đề tài đang ở giai đoạn đề xuất nên các chỉ số về độ chính xác và hiệu năng chỉ được xác định sau quá trình thực nghiệm.
+}\\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ============================= TRANG 2 =============================
+\begin{center}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\formwidth}|}
+\hline
+\rule{0pt}{16pt}\heading{Mục tiêu của đề tài:}
+\textbf{Mục tiêu tổng quát:} Xây dựng hệ thống IoT phòng thông minh quy mô nhỏ có khả năng tương tác bằng giọng nói đa ngôn ngữ, thu nhận dữ liệu môi trường, xử lý AI tại Edge hoặc Server và điều khiển thiết bị vật lý thông qua Raspberry Pi.
+
+\vspace{6pt}
+\textbf{Mục tiêu cụ thể:}
+\begin{itemize}
+    \item Thiết lập Raspberry Pi 4B, microphone, cảm biến nhiệt độ/độ ẩm, cảm biến ánh sáng tùy chọn, quạt DC mini và LED.
+    \item Thu nhận, tiền xử lý âm thanh; khảo sát CNN lightweight cho nhận diện tiếng Việt, tiếng Anh và tiếng Nhật.
+    \item Tích hợp Whisper/Faster-Whisper pretrained để chuyển giọng nói thành văn bản và phân tích câu lệnh thành intent có cấu trúc.
+    \item Điều khiển quạt và LED qua GPIO an toàn; xây dựng ít nhất một luật tự động hóa dựa trên dữ liệu cảm biến.
+    \item Hỗ trợ hai phương án suy luận: Edge inference trên Raspberry Pi và Server inference qua Wi-Fi; so sánh các chỉ tiêu kỹ thuật phù hợp.
+    \item Xây dựng giao diện Flutter tối giản để theo dõi telemetry, trạng thái thiết bị và điều khiển thủ công.
+\end{itemize}\\
+\hline
+\rule{0pt}{16pt}\heading{Đối tượng và phạm vi nghiên cứu:}
+\textbf{Đối tượng nghiên cứu:}
+\begin{itemize}
+    \item Hệ thống IoT gồm Raspberry Pi, microphone, cảm biến môi trường, actuator và ứng dụng giám sát.
+    \item Tín hiệu giọng nói tiếng Việt, tiếng Anh, tiếng Nhật; bài toán Speech-to-Text và nhận diện intent điều khiển/truy vấn.
+    \item Các mô hình Edge AI gọn nhẹ và phương án suy luận phía Server cho hệ thống IoT.
+\end{itemize}
+
+\textbf{Phạm vi nghiên cứu:}
+\begin{itemize}
+    \item Chỉ mô phỏng một phòng với một Raspberry Pi 4B, một quạt DC mini 5V và một LED; không điều khiển thiết bị AC 220V.
+    \item Cảm biến chính là BME280 hoặc DHT22; BH1750 được sử dụng nếu phù hợp với điều kiện thực hiện.
+    \item Whisper/Faster-Whisper dùng mô hình pretrained, không fine-tune; CNN chỉ giới hạn ở mức lightweight.
+    \item Gemini API, nếu dùng, chỉ hỗ trợ hiểu câu tự nhiên hoặc dịch; không phải thành phần AI chính.
+    \item Không mở rộng sang camera, thị giác máy tính, nhiều phòng, custom LLM, Kubernetes HA hoặc hệ thống smart-home hoàn chỉnh.
+\end{itemize}\\
+\hline
+\rule{0pt}{16pt}\heading{Nội dung nghiên cứu dự kiến:}
+\begin{itemize}
+    \item Khảo sát kiến trúc IoT, Edge AI, xử lý giọng nói và các giao thức MQTT/HTTP phù hợp.
+    \item Lắp đặt phần cứng; đọc cảm biến; điều khiển quạt/LED qua GPIO với MOSFET hoặc relay để bảo đảm an toàn nguồn.
+    \item Xây dựng pipeline audio, Speech-to-Text và intent cơ bản như bật/tắt quạt, bật/tắt đèn, truy vấn nhiệt độ/độ ẩm/trạng thái thiết bị.
+    \item Thiết kế kiến trúc gồm Raspberry Pi, dịch vụ AI, backend API, Firebase và Flutter app; tích hợp telemetry, trạng thái và command.
+    \item Xây dựng luật tự động hóa theo ngưỡng; kiểm tra luồng voice-to-actuator và luồng truy vấn thông tin.
+    \item Thực nghiệm và so sánh Edge inference với Server inference về độ trễ, tài nguyên và chất lượng nhận diện.
+\end{itemize}\\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ============================= TRANG 3 =============================
+\newgeometry{top=1.0cm,bottom=0.6cm,left=1.2cm,right=1.2cm}
+\setlist[itemize]{leftmargin=1.7em,itemsep=0pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+\renewcommand{\arraystretch}{1.02}
+\renewcommand{\heading}[1]{\textbf{#1}\par\vspace{3pt}}
+\begin{center}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\formwidth}|}
+\hline
+\rule{0pt}{16pt}\heading{Phương pháp thực hiện:}
+Quy trình dự kiến: \textit{Khảo sát yêu cầu $\rightarrow$ Chuẩn bị phần cứng $\rightarrow$ Xây dựng sensing/actuation $\rightarrow$ Xử lý audio $\rightarrow$ Speech-to-Text $\rightarrow$ Nhận diện intent $\rightarrow$ Điều khiển/tự động hóa $\rightarrow$ Tích hợp backend và ứng dụng $\rightarrow$ Thực nghiệm, đánh giá}.
+
+\vspace{6pt}
+\begin{itemize}
+    \item \textbf{MVP tại Edge:} ưu tiên hoàn thiện luồng ``Bật quạt'' từ microphone qua Raspberry Pi, Speech-to-Text, intent parser đến GPIO trước khi mở rộng chức năng.
+    \item \textbf{Xử lý giọng nói:} chuẩn hóa audio, dùng Faster-Whisper cho Speech-to-Text và CNN lightweight để khảo sát nhận diện ngôn ngữ.
+    \item \textbf{Điều khiển và tự động hóa:} xác thực intent, cập nhật trạng thái thiết bị, áp dụng luật ngưỡng cảm biến và bảo đảm quạt không được cấp nguồn trực tiếp từ GPIO.
+    \item \textbf{Tích hợp:} dùng MQTT và/hoặc HTTP/REST cho telemetry, trạng thái và lệnh; Firebase/Flutter phục vụ lưu trữ, quan sát và điều khiển thủ công.
+    \item \textbf{Đánh giá:} kiểm tra chức năng, inference latency, end-to-end response time, CPU, memory và network traffic theo cùng kịch bản thử nghiệm.
+\end{itemize}\\
+\hline
+\rule{0pt}{16pt}\heading{Công nghệ và công cụ dự kiến:}
+\begin{itemize}
+    \item Raspberry Pi OS, Python, GPIO, BME280/DHT22, BH1750 tùy chọn, USB/I\textsuperscript{2}S microphone, MOSFET/relay, quạt DC 5V và LED.
+    \item CNN lightweight, Whisper/Faster-Whisper, rule-based intent parser; Gemini API chỉ được cân nhắc để hỗ trợ câu lệnh tự nhiên.
+    \item FastAPI, Docker, MQTT, HTTP/REST, Firebase và Flutter; K3s chỉ được dùng ở mức cần thiết khi triển khai dịch vụ inference phía Server.
+    \item Visual Studio Code, Git/GitHub và các công cụ giám sát tài nguyên phù hợp trên Raspberry Pi/Server.
+\end{itemize}\\
+\hline
+\rule{0pt}{16pt}\heading{Kết quả dự kiến:}
+\begin{itemize}
+    \item Prototype IoT phòng thông minh gồm sensing, actuator, Raspberry Pi gateway và luồng điều khiển quạt/LED an toàn.
+    \item Pipeline nhận lệnh giọng nói, chuyển lời nói thành văn bản và nhận diện intent cho các thao tác điều khiển/truy vấn cơ bản.
+    \item Backend API, cơ chế truyền telemetry/trạng thái/lệnh và Flutter app tối giản để giám sát hoặc điều khiển thủ công.
+    \item Bộ kịch bản thực nghiệm và bảng so sánh Edge inference với Server inference theo các chỉ tiêu kỹ thuật đã xác định.
+\end{itemize}
+Các chỉ số định lượng chỉ được ghi nhận sau thực nghiệm; đề cương không khẳng định trước hiệu năng hay độ chính xác của hệ thống.\\
+\hline
+\rule{0pt}{16pt}\heading{Kế hoạch thực hiện:}
+\begin{tabular}{@{}p{0.19\textwidth}p{0.51\textwidth}p{0.15\textwidth}@{}}
+\textbf{Giai đoạn} & \textbf{Công việc và đầu ra dự kiến} & \textbf{Thời gian}\\[3pt]
+1 & Khảo sát yêu cầu; chuẩn bị Raspberry Pi, microphone, cảm biến, quạt/LED; xây dựng sensing/actuation và MVP điều khiển cơ bản qua GPIO. & Tuần 1\\[3pt]
+2 & Tích hợp xử lý giọng nói, intent, backend/API và giám sát tối giản; kiểm thử luồng end-to-end, thực nghiệm, đánh giá và hoàn thiện tài liệu. & Tuần 2
+\end{tabular}\\[3pt]
+\hline
+\rule{0pt}{16pt}\heading{Tài liệu tham khảo dự kiến:}
+Raspberry Pi Documentation; Whisper và Faster-Whisper Documentation; Common Voice; tài liệu MQTT, FastAPI, Firebase, Flutter, K3s và các bài báo về IoT, Edge Computing, Edge AI.\\[3pt]
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}

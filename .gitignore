@@ -1,0 +1,15 @@
+# Tệp phụ được sinh khi biên dịch XeLaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Thư mục tạm của trình biên dịch
+_minted-*/
+
+# Giữ main.pdf để có thể commit bản PDF đã biên dịch.
